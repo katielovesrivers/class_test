@@ -1,0 +1,14 @@
+---
+title: "coding_exercise"
+author: "Katie Larkin"
+date: "`r Sys.Date()`"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+source("setup.R")
+```
+
+```{r setup, include=FALSE}
+data("knz_bison")
+```
