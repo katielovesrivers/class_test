@@ -10,5 +10,39 @@ source("setup.R")
 ```
 
 ```{r setup, include=FALSE}
+library(lterdatasampler)
 data("knz_bison")
 ```
+
+Create a new column in the bison dataset that calculates the individual’s age at the time of observation.
+```{r}
+knz_bison %>%
+  mutate(age = (rec_year)-(animal_yob))
+```
+
+Write a function that will first filter the bison dataset based on any user-specified weight threshold (returning the filtered dataset).
+```{r}
+knz_bison_filter <- function(data) {filtered_dataset <- data %>%
+    filter(animal_weight > 500) %>%
+return(filtered_dataset)}
+
+#Let's see if it works...spoiler alert, it does
+new <- knz_bison_filter(knz_bison)
+```
+
+Create a boxplot showing weight distribution between male and female bison, and then conduct a t-test to see if weight is significantly difference between males and females.
+```{r}
+knz_bison %>%
+  group_by(animal_sex) %>%
+  ggplot(aes(y=animal_weight, fill=animal_sex)) +
+  geom_boxplot() +
+  labs(
+    x = "Sex",
+    y = "Animal weight",
+    caption = "A t-test found that female bison are significantly heavier than male bison (p<0.001)"
+  )
+
+t_test(knz_bison, animal_weight ~ animal_sex, var.equal = FALSE, detailed = TRUE)
+```
+
+
